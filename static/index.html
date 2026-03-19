@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram Post Generator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- LANDING -->
+  <section class="landing">
+    <div class="landing-inner">
+      <div class="badge">AI-инструмент</div>
+      <h1>Генератор постов<br>для Telegram</h1>
+      <p class="subtitle">Опиши тему — получи готовый текст в своём стиле.<br>С поиском источников или без.</p>
+      <div class="how-it-works">
+        <div class="step-item"><span class="step-num">1</span><span>Описываешь тему и выбираешь параметры</span></div>
+        <div class="step-item"><span class="step-num">2</span><span>Уточняем детали, чтобы пост вышел точнее</span></div>
+        <div class="step-item"><span class="step-num">3</span><span>Выбираешь хук из трёх вариантов</span></div>
+        <div class="step-item"><span class="step-num">4</span><span>Получаешь готовый пост и дорабатываешь его</span></div>
+      </div>
+      <button class="btn-primary" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">
+        Попробовать →
+      </button>
+    </div>
+  </section>
+
+  <!-- EXAMPLE -->
+  <section class="example-section">
+    <div class="example-inner">
+      <p class="example-label">Вот что получается</p>
+      <div class="example-post">
+        <div class="example-meta">
+          <span class="example-tag">разговорный</span>
+          <span class="example-tag">средний ~1000</span>
+        </div>
+        <div class="example-text">Три года назад я был уверен: хороший текст требует вдохновения. Садишься, ждёшь подходящего состояния — и тогда пишешь. Иначе выходит фальшь.
+
+Потом стал вести канал регулярно. Понял, что вдохновение — это миф, который удобно придумать, чтобы не писать.
+
+Хороший пост начинается не с настроения, а с конкретного угла. Не «напишу про продуктивность», а «почему утренние ритуалы работают только у людей, которым не нужно везти детей в школу». Чем острее угол — тем легче пишется. Мозгу не надо искать, о чём говорить, он сразу знает, с кем спорит.
+
+Второе: первый абзац пишется последним. Это контрабандный совет, который мне дал редактор три года назад. Сначала вываливаешь всё, что хочешь сказать, — без красоты, просто мысли. Потом читаешь и понимаешь, с чего история на самом деле начинается. Обычно это третье или четвёртое предложение черновика.
+
+Регулярность побеждает качество одного поста в месяц. Не потому что частота важнее глубины — а потому что практика меняет то, как ты думаешь. После ста постов ты начинаешь видеть углы там, где раньше видел просто тему.</div>
+        <div class="example-chars">876 символов</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL -->
+  <section class="tool" id="tool">
+    <div class="tool-inner">
+
+      <!-- TOOL HEADER -->
+      <div class="tool-header">
+        <button class="btn-reset" onclick="resetFlow()">Сбросить ↺</button>
+      </div>
+
+      <!-- PROGRESS -->
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-step-wrap">
+          <div class="progress-step active" data-step="1">1</div>
+          <span class="progress-label">Контекст</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step-wrap">
+          <div class="progress-step" data-step="2">2</div>
+          <span class="progress-label">Уточнения</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step-wrap">
+          <div class="progress-step" data-step="3">3</div>
+          <span class="progress-label">Хук</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step-wrap">
+          <div class="progress-step" data-step="4">4</div>
+          <span class="progress-label">Пост</span>
+        </div>
+      </div>
+
+      <!-- STEP 1: Контекст и параметры -->
+      <div class="step" id="step1">
+        <h2>Шаг 1 / 4 — Контекст</h2>
+        <label>О чём пост?</label>
+        <textarea id="context" rows="5" placeholder="Например: хочу написать про то, как AI меняет рынок труда. Моя позиция — это возможность, а не угроза..."></textarea>
+
+        <label>Примеры твоих постов <span class="optional">(опционально — для стиля)</span></label>
+        <textarea id="examples" rows="4" placeholder="Вставь 1-2 своих поста — так текст получится ближе к твоему стилю..."></textarea>
+
+        <div class="params-row">
+          <div class="param-group">
+            <label>Стиль</label>
+            <div class="radio-group" id="styleGroup">
+              <label class="radio-option active"><input type="radio" name="style" value="разговорный" checked> Разговорный</label>
+              <label class="radio-option"><input type="radio" name="style" value="минималистичный"> Минималистичный</label>
+              <label class="radio-option"><input type="radio" name="style" value="научный"> Научный</label>
+              <label class="radio-option"><input type="radio" name="style" value="провокационный"> Провокационный</label>
+              <label class="radio-option"><input type="radio" name="style" value="экспертный"> Экспертный</label>
+              <label class="radio-option"><input type="radio" name="style" value="новостной"> Новостной</label>
+            </div>
+          </div>
+          <div class="param-group">
+            <label>Длина</label>
+            <div class="radio-group" id="lengthGroup">
+              <label class="radio-option"><input type="radio" name="length" value="короткий"> Короткий ~500</label>
+              <label class="radio-option active"><input type="radio" name="length" value="средний" checked> Средний ~1000</label>
+              <label class="radio-option"><input type="radio" name="length" value="длинный"> Длинный ~2000</label>
+            </div>
+          </div>
+          <div class="param-group">
+            <label>Поиск источников</label>
+            <div class="radio-group" id="researchGroup">
+              <label class="radio-option active"><input type="radio" name="research" value="no" checked> Без поиска</label>
+              <label class="radio-option"><input type="radio" name="research" value="yes"> С поиском</label>
+            </div>
+          </div>
+          <div class="param-group">
+            <label>Эмодзи</label>
+            <div class="radio-group" id="emojiGroup">
+              <label class="radio-option active"><input type="radio" name="emoji" value="no" checked> Без эмодзи</label>
+              <label class="radio-option"><input type="radio" name="emoji" value="yes"> С эмодзи</label>
+            </div>
+          </div>
+          <div class="param-group">
+            <label>Форматирование</label>
+            <div class="radio-group" id="formattingGroup">
+              <label class="radio-option active"><input type="radio" name="formatting" value="no" checked> Без разметки</label>
+              <label class="radio-option"><input type="radio" name="formatting" value="yes"> *жирный* _курсив_</label>
+            </div>
+          </div>
+          <div class="param-group">
+            <label>Режим</label>
+            <div class="radio-group" id="modeGroup">
+              <label class="radio-option active"><input type="radio" name="mode" value="standard" checked> Стандартный</label>
+              <label class="radio-option"><input type="radio" name="mode" value="quick"> Быстрый</label>
+            </div>
+          </div>
+        </div>
+
+        <div id="errorStep1" class="error-message hidden"></div>
+        <button class="btn-primary" id="btnStart" onclick="startFlow()">Далее →</button>
+      </div>
+
+      <!-- STEP 2: Уточняющие вопросы -->
+      <div class="step hidden" id="step2">
+        <button class="btn-back" onclick="goBack(2)">← Назад</button>
+        <h2>Шаг 2 / 4 — Уточнения</h2>
+        <p class="step-desc">Несколько вопросов, чтобы пост получился точнее:</p>
+        <div id="questionsContainer"></div>
+        <div id="errorStep2" class="error-message hidden"></div>
+        <button class="btn-primary" id="btnHooks" onclick="getHooks()">Далее →</button>
+      </div>
+
+      <!-- STEP 3: Выбор хука -->
+      <div class="step hidden" id="step3">
+        <button class="btn-back" onclick="goBack(3)">← Назад</button>
+        <h2>Шаг 3 / 4 — Хук</h2>
+        <p class="step-desc">Выбери, с чего начнётся твой пост:</p>
+        <div id="hooksContainer"></div>
+        <button class="btn-ghost" id="btnRegenHooks" onclick="regenerateHooks()">Другие варианты →</button>
+        <div id="hookEditBlock" class="hook-edit-block hidden">
+          <label>Хук <span class="optional">(можно отредактировать)</span></label>
+          <textarea id="hookEditInput" rows="3"></textarea>
+        </div>
+        <div id="errorStep3" class="error-message hidden"></div>
+        <button class="btn-primary hidden" id="btnGenerate" onclick="generatePost()">Написать пост →</button>
+      </div>
+
+      <!-- STEP 4: Готовый пост -->
+      <div class="step hidden" id="step4">
+        <button class="btn-back" onclick="goBack(4)">← Назад</button>
+        <h2>Шаг 4 / 4 — Готовый пост</h2>
+        <div class="post-output-wrapper">
+          <div id="postOutput" class="post-output"></div>
+          <div id="charCount" class="char-count"></div>
+          <div class="post-actions">
+            <button class="btn-secondary" onclick="copyPost()">Копировать</button>
+            <button class="btn-ghost" onclick="resetFlow()">Новый пост</button>
+          </div>
+        </div>
+        <div id="sourcesBlock" class="sources-block hidden">
+          <h3>Источники</h3>
+          <div id="sourcesContent"></div>
+        </div>
+        <div class="refine-block">
+          <label>Доработать</label>
+          <textarea id="refineInput" rows="3" placeholder="Например: сделай тон увереннее, добавь конкретный пример, убери последний абзац..."></textarea>
+          <div id="errorStep4" class="error-message hidden"></div>
+          <button class="btn-primary" id="btnRefine" onclick="refinePost()">Переписать →</button>
+        </div>
+      </div>
+
+      <!-- LOADER -->
+      <div class="loader hidden" id="loader">
+        <div class="spinner"></div>
+        <p id="loaderText">Генерирую...</p>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
